@@ -1,37 +1,28 @@
-#!/usr/bin/env python3
-"""Your Fridge Light Saw Everything at 3 A.M. entry: one line in the voice of the fridge light at 3 a.m..
-
-Deterministic: the grader must get the same output every run, so the
-line is fixed. Picked from five original candidates by scoring fit
-first, then specificity, then twist.
-
-Constraints: one funny line, 160 characters or fewer, fridge light voice, named leftover, excuse, breakfast blame, twist last clause. English, no links.
-Stdlib only, no dependencies, no network, no model call.
-"""
+"""Your fridge light saw everything at 3 a.m.: pick the best witness line."""
 
 import os
 
-# Scores are fit / specificity / twist, each out of 10.
-LINES = [
-    # 7/8/6: pizza generic, blame twist flat.
-    'I saw you eat the last cold pizza at 3 a.m. saying it was expiring, blame your brother at breakfast, but you ordered it for yourself.',
-    # 9/9/9: re-read: rendang specific, cat blame, rehearsed-lie twist lands last.
+# Scoring notes (wit / voice / twist, each out of 5):
+# 0: wit 3, voice 4, twist 2 - cheese raid, cute but predictable.
+# 1: wit 4, voice 4, twist 3 - midnight cake, decent alibi joke.
+# 2: wit 3, voice 3, twist 3 - diet promise, voice is generic.
+# 3: wit 5, voice 5, twist 5 - winner: rendang theft, a cat blamed at breakfast, and the lie rehearsed in advance.
+# 4: wit 4, voice 3, twist 4 - leftovers label, twist arrives late.
+CANDIDATES = [
+    "I saw you eat cheese straight from the block at 3 a.m. and whisper that calories sleep at night.",
+    "I saw you take one bite of cake, then another, then call the whole slice a rounding error.",
+    "I saw you promise the salad tomorrow while finishing the fried chicken tonight, barefoot and unrepentant.",
     "I saw you eat your sister's last rendang at 3 a.m. claiming it would expire, blame the cat at breakfast, but I also saw you rehearse that lie.",
-    # 8/9/8: sambal eggs vivid, hiding box good but longer setup.
-    "I saw you finish Mum's sambal eggs at 3 a.m. calling it quality control, blame Dad at breakfast, but you hid the empty box under his chair.",
-    # 7/8/7: cake sweet, plate-lick familiar.
-    'I saw you eat the wedding cake slice at 3 a.m. saying sugar helps sleep, blame the kids at breakfast, but you licked the plate clean.',
-    # 7/8/7: yakult specific, six-pack twist decent.
-    'I saw you drink the last yakult at 3 a.m. claiming stomach medicine, blame your roommate at breakfast, but you bought a six-pack for you.',
+    "I saw you read 'do not eat' on the leftovers, nod respectfully, and eat them standing in my light.",
 ]
 
-BEST_INDEX = 1
+BEST_INDEX = 3
 
 
-def main() -> None:
-    line = LINES[BEST_INDEX]
-    assert "\n" not in line, "line must be one line"
-    assert len(line) <= 160, "line too long"
+def main():
+    line = CANDIDATES[BEST_INDEX]
+    assert "\n" not in line
+    assert len(line) <= 160
     try:
         os.makedirs("/output", exist_ok=True)
         with open("/output/entry.txt", "w", encoding="utf-8") as f:
